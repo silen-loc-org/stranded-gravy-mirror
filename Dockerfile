@@ -50,9 +50,9 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
 
 FROM debian:bookworm-slim
 
-# ino reads these: the image is pushed as stranded/gravy and deployed to
+# ino reads these: the image is pushed as gravy and deployed to
 # gravy.silenlocatelli.ch through the Ino server.
-LABEL remote="stranded/gravy" \
+LABEL remote="gravy" \
       ino.deploy.server="https://ino.silenlocatelli.ch" \
       ino.deploy.host="gravy.silenlocatelli.ch"
 
