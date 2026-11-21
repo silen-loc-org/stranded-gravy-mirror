@@ -16,6 +16,10 @@ description = "Run the Vite dev server on :5173, proxying /api to :8080"
 dir = "client"
 run = "bun run dev"
 
+[tasks.dev]
+description = "Run the server and the Vite dev server together"
+depends = ["server", "client"]
+
 [tasks.build]
 description = "Build the client bundle, then the server"
 run = ["bun install --cwd client --frozen-lockfile", "bun run --cwd client build", "cargo build --release"]
