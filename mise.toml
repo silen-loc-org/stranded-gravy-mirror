@@ -14,7 +14,7 @@ run = "cargo run"
 [tasks.client]
 description = "Run the Vite dev server on :5173, proxying /api to :8080"
 dir = "client"
-run = "bun run dev"
+run = ["bun install --frozen-lockfile", "bun run dev"]
 
 [tasks.dev]
 description = "Run the server and the Vite dev server together"
