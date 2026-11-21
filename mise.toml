@@ -1,0 +1,30 @@
+[tools]
+bun = "1.4.4"
+rust = "stable"
+
+[env]
+PORT = "8080"
+BIND_ADDRESS = "127.0.0.1"
+STATIC_DIR = "../client/dist"
+
+[tasks.server]
+description = "Run the Rust server on :8080 (serves the built client)"
+dir = "server"
+run = "cargo run"
+
+[tasks.client]
+description = "Run the Vite dev server on :5173, proxying /api to :8080"
+dir = "client"
+run = "bun run dev"
+
+[tasks.build]
+description = "Build the client bundle, then the server"
+run = ["bun install --cwd client --frozen-lockfile", "bun run --cwd client build", "cargo build --release --manifest-path server/Cargo.toml"]
+
+[tasks.test]
+description = "Server unit tests and the live multiplayer test (needs the server running)"
+run = ["cargo test --manifest-path server/Cargo.toml", "bun test tests/multiplayer.test.js"]
+
+[tasks.docker]
+description = "Build the production image locally"
+run = "docker build -t gravy:local ."

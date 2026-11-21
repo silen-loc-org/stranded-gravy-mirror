@@ -1,0 +1,212 @@
+:root {
+  --ink: #fff8e7;
+  --muted: #cbb7e0;
+  --panel: rgba(29, 16, 36, 0.82);
+  --accent: #ffd27a;
+  --brick: #c0392b;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #120a18;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+  touch-action: none;
+}
+
+[hidden] { display: none !important; }
+
+#hud, #log {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#hud {
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  width: min(340px, 60vw);
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  font-size: clamp(11px, 2.6vw, 14px);
+  line-height: 1.35;
+}
+
+#round { color: var(--accent); font-weight: 600; }
+#hand { color: var(--muted); margin: 2px 0 6px; }
+
+.guest { display: flex; gap: 6px; }
+.guest b { min-width: 3.5em; font-weight: 600; }
+.guest span { color: var(--ink); opacity: 0.92; }
+
+#log {
+  left: 50%;
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + 4px);
+  transform: translateX(-50%);
+  width: min(480px, 90vw);
+  text-align: center;
+  font-size: clamp(11px, 2.4vw, 14px);
+  text-shadow: 0 1px 2px #000, 0 0 6px #000;
+}
+
+#log > div { margin: 2px 0; }
+#log .toast { color: var(--muted); font-style: italic; }
+
+#controls {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#stick {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: rgba(29, 16, 36, 0.45);
+  border: 2px solid rgba(255, 210, 122, 0.5);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(255, 210, 122, 0.75);
+  pointer-events: none;
+}
+
+#use {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: rgba(192, 57, 43, 0.85);
+  color: var(--ink);
+  font: 600 18px system-ui, sans-serif;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+#use:active { transform: scale(0.96); }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(18, 10, 24, 0.94);
+  overflow-y: auto;
+}
+
+.card {
+  width: min(380px, 100%);
+  padding: 20px;
+  background: var(--panel);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+}
+
+.card h1 { margin: 0 0 4px; font-size: 26px; color: var(--accent); font-weight: 600; }
+.muted { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+
+.preview {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.preview canvas {
+  width: 96px;
+  height: 144px;
+  image-rendering: pixelated;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.row > span { width: 110px; color: var(--muted); }
+.row input {
+  flex: 1;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: #1f1228;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+.option b {
+  flex: 1;
+  text-align: center;
+  font-weight: 500;
+}
+
+.option button {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  color: var(--ink);
+  background: #3b2a4a;
+  border: 1px solid rgba(255, 210, 122, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.primary {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  font: 600 17px system-ui, sans-serif;
+  color: #1a0f1f;
+  background: var(--accent);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.primary:disabled { opacity: 0.6; cursor: default; }
+
+.error { color: #ff9a8a; margin: 10px 0 0; font-size: 14px; }
+
+@media (max-width: 700px) {
+  #hud { width: 58vw; }
+}

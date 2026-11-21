@@ -1,0 +1,18 @@
+# Keep the build context small: stages copy only what they need.
+.git
+.gitignore
+.DS_Store
+*.swp
+*~
+
+Dockerfile
+.dockerignore
+
+# Build output and local dependencies
+**/node_modules
+**/dist
+server/target
+tests
+
+# Docs and screenshots are not needed in the image
+docs
