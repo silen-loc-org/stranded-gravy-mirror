@@ -6,7 +6,7 @@ at the table. Everyone plays in the same kitchen, with one shared game state.
 
 ## Layout
 
-- `server/` Rust (actix-web). Owns the game state, runs the simulation at
+- `src/` Rust (actix-web). Owns the game state, runs the simulation at
   15 ticks per second, and serves the built client.
   - `src/world.rs` players, stations, guests, rounds and the tick step
   - `src/map.rs` the flat as a character grid (the single source for layout)
@@ -50,7 +50,7 @@ Requires bun 1.4.4 and a recent stable Rust.
 
 ```sh
 # terminal 1: the server on :8080
-cd server && PORT=8080 STATIC_DIR=../client/dist cargo run
+PORT=8080 STATIC_DIR=client/dist cargo run
 
 # terminal 2: the client dev server on :5173, proxying /api to :8080
 cd client && bun install && bun run dev
@@ -58,9 +58,10 @@ cd client && bun install && bun run dev
 
 Open http://localhost:5173. To test on a phone on the same network, open the
 "Network" address Vite prints (the dev server listens on all interfaces).
-serves the bundle itself: open http://localhost:8080.
 
-Server tests: `cargo test --manifest-path server/Cargo.toml`.
+In production the server serves the bundle itself: open http://localhost:8080.
+
+Server tests: `cargo test`.
 Live multiplayer test (needs a running server): `BASE=http://127.0.0.1:8080 bun test tests/multiplayer.test.js`.
 
 ## Container

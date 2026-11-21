@@ -1,5 +1,5 @@
 node_modules/
 client/dist/
-server/target/
-server/static/
+target/
+static/
 .DS_Store

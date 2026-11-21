@@ -9,7 +9,6 @@ STATIC_DIR = "../client/dist"
 
 [tasks.server]
 description = "Run the Rust server on :8080 (serves the built client)"
-dir = "server"
 run = "cargo run"
 
 [tasks.client]
@@ -19,11 +18,11 @@ run = "bun run dev"
 
 [tasks.build]
 description = "Build the client bundle, then the server"
-run = ["bun install --cwd client --frozen-lockfile", "bun run --cwd client build", "cargo build --release --manifest-path server/Cargo.toml"]
+run = ["bun install --cwd client --frozen-lockfile", "bun run --cwd client build", "cargo build --release"]
 
 [tasks.test]
 description = "Server unit tests and the live multiplayer test (needs the server running)"
-run = ["cargo test --manifest-path server/Cargo.toml", "bun test tests/multiplayer.test.js"]
+run = ["cargo test", "bun test tests/multiplayer.test.js"]
 
 [tasks.docker]
 description = "Build the production image locally"

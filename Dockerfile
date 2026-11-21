@@ -36,20 +36,25 @@ ENV CARGO_INCREMENTAL=0 \
     RUSTC_WRAPPER=sccache \
     SCCACHE_DIR=/sccache
 
-COPY server/Cargo.toml server/Cargo.lock ./server/
-COPY server/src ./server/src
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
 
 # target/ lives in the cache mount, so the binary is copied out before the
 # mount is released.
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,target=/app/server/target,sharing=locked \
+    --mount=type=cache,target=/app/target,sharing=locked \
     --mount=type=cache,target=/sccache,sharing=locked \
-    cd server \
-    && cargo build --release --locked \
+    cargo build --release --locked \
     && cp target/release/gravy /usr/local/bin/gravy \
     && sccache --show-stats
 
 FROM debian:bookworm-slim
+
+# ino reads these: the image is pushed as stranded/gravy and deployed to
+# gravy.silenlocatelli.ch through the Ino server.
+LABEL remote="stranded/gravy" \
+      ino.deploy.server="https://ino.silenlocatelli.ch" \
+      ino.deploy.host="gravy.silenlocatelli.ch"
 
 WORKDIR /app
 
